@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Telecaller Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Telecaller Dashboard</h1>
+            <p>Intelligent Course Sales Agent</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Input Form -->
+            <div class="card">
+                <h2>📋 User Information</h2>
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="userName">User Name</label>
+                        <input type="text" id="userName" name="userName" required placeholder="Enter user name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="+91XXXXXXXXXX" pattern="[+]?[0-9]{10,15}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Select Interest</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="AI/ML">AI/ML</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="Cloud Computing">Cloud Computing</option>
+                            <option value="DevOps">DevOps</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">📞 Initiate Call</button>
+                </form>
+            </div>
+
+            <!-- Call Status -->
+            <div class="card" id="callStatus" style="display: none;">
+                <h2>📞 Call Status</h2>
+                <div class="status-info">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span id="callStatusText" class="status-badge">Initiating...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">User:</span>
+                        <span id="displayUserName">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Phone:</span>
+                        <span id="displayPhone">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Interest:</span>
+                        <span id="displayInterest">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Display -->
+            <div class="card" id="conversationCard" style="display: none;">
+                <h2>💬 Live Conversation</h2>
+                <div id="conversationBox" class="conversation-box">
+                    <!-- Conversation will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Final Result -->
+            <div class="card" id="resultCard" style="display: none;">
+                <h2>📊 Call Summary</h2>
+                <div class="result-info">
+                    <div class="result-item">
+                        <span class="label">Final Interest:</span>
+                        <span id="finalInterest" class="interest-badge">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Interest Score:</span>
+                        <span id="interestScore">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Lead Status:</span>
+                        <span id="leadStatus" class="status-badge">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Firebase Status:</span>
+                        <span id="firebaseStatus">-</span>
+                    </div>
+                </div>
+                <button id="newCallBtn" class="btn-secondary">Start New Call</button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing call...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
